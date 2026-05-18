@@ -10,5 +10,5 @@ class Item(BaseModel):
     payload: dict[str, Any]
 
 @app.post("/proxy/execute")
-def create(item: Item):
+def create(item: Item) -> dict[str, Any]:
     return {"message": "Hello"}
