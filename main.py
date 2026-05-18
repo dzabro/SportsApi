@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
+
 @dataclass
 class Operations(str, Enum):
     list_leagues = "ListLeagues"
@@ -14,9 +15,11 @@ class Operations(str, Enum):
     get_team = "GetTeam"
     get_match = "GetMatch"
 
+
 class Item(BaseModel):
     operation_type: Operations
     payload: dict[str, Any]
+
 
 @app.post("/proxy/execute")
 def create(item: Item) -> dict[str, Any]:
