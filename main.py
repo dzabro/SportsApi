@@ -1,7 +1,14 @@
+from typing import Any
+
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/")
-def root():
+class Item(BaseModel):
+    operation_type: str
+    payload: dict[str, Any]
+
+@app.post("/proxy/execute")
+def create(item: Item):
     return {"message": "Hello"}
