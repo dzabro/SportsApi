@@ -1,8 +1,14 @@
+ifeq ($(OS),Windows_NT)
+    VENV_BIN = .venv/Scripts
+else
+    VENV_BIN = .venv/bin
+endif
+
 run:
-	uvicorn main:app --reload
+	$(VENV_BIN)/uvicorn main:app --reload
 
 lint:
-	ruff check
+	$(VENV_BIN)/ruff check
 
 format:
-	ruff format
+	$(VENV_BIN)/ruff format
