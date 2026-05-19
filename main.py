@@ -1,9 +1,9 @@
 from __future__ import annotations
-import httpx
-from dataclasses import dataclass
+
 from enum import Enum
 from typing import Any
 
+import httpx
 from fastapi import FastAPI
 from pydantic import BaseModel
 
@@ -25,7 +25,6 @@ class LeagueSports(BaseModel):
     sportName: str
 
 
-@dataclass
 class Operations(str, Enum):
     list_leagues = "ListLeagues"
     get_league_matches = "GetLeagueMatches"
