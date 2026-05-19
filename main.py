@@ -5,62 +5,16 @@ import os
 import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI
-from pydantic import BaseModel
 
 from models.request.generic import GenericRequest
 from models.request.operation_types import OperationTypes
+from models.response.get_league_matches import GetLeagueMatchesResponse, MatchGroup, Team, MatchResult
 from models.response.list_leagues import LeagueSports, ListLeaguesResponse
 
 app = FastAPI()
 
 load_dotenv()
 base_url = os.getenv("BASE_URL")
-
-
-class GetLeagueMatchesResponse(BaseModel):
-    matchID: int
-    matchDateTime: str
-    timeZoneID: str
-    leagueId: int
-    leagueName: str
-    leagueSeason: int
-    leagueShortcut: str
-    matchDateTimeUTC: str
-    group: MatchGroup
-    team1: Team
-    team2: Team
-    lastUpdateDateTime: str
-    matchIsFinished: bool
-    matchResults: list[MatchResult]
-    goals: list
-    location: str | None
-    numberOfViewers: str | None
-
-
-class MatchGroup(BaseModel):
-    groupName: str
-    groupOrderID: int
-    groupID: int
-
-
-
-
-class Team(BaseModel):
-    teamId: int
-    teamName: str
-    shortName: str
-    teamIconUrl: str
-    teamGroupName: str | None
-
-
-class MatchResult(BaseModel):
-    resultID: int
-    resultName: str
-    pointsTeam1: int
-    pointsTeam2: int
-    resultOrderID: int
-    resultTypeID: int
-    resultDescription: str
 
 
 @app.post("/proxy/execute")
