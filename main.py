@@ -1,45 +1,24 @@
 from __future__ import annotations
 
-from enum import Enum
-from typing import Any
+import os
 
 import httpx
+from dotenv import load_dotenv
 from fastapi import FastAPI
-from pydantic import BaseModel
+
+from models.request.generic import GenericRequest
+from models.request.operation_types import OperationTypes
+from models.response.list_leagues import LeagueSports, ListLeaguesResponse
 
 app = FastAPI()
 
-url = "https://www.openligadb.de/api/getavailableleagues"
-
-
-class ListLeaguesResponse(BaseModel):
-    leagueId: int
-    leagueName: str
-    leagueShortcut: str
-    leagueSeason: str
-    sport: LeagueSports
-
-
-class LeagueSports(BaseModel):
-    sportId: int
-    sportName: str
-
-
-class Operations(str, Enum):
-    list_leagues = "ListLeagues"
-    get_league_matches = "GetLeagueMatches"
-    get_team = "GetTeam"
-    get_match = "GetMatch"
-
-
-class Item(BaseModel):
-    operation_type: Operations
-    payload: dict[str, Any]
+load_dotenv()
+url = os.getenv("BASE_URL")+"/getavailableleagues"
 
 
 @app.post("/proxy/execute")
-def create(item: Item) -> list[ListLeaguesResponse]:
-    if item.operation_type == Operations.list_leagues:
+def create(item: GenericRequest) -> list[ListLeaguesResponse]:
+    if item.operation_type == OperationTypes.list_leagues:
         response = httpx.get(url, follow_redirects=True)
 
         return [
