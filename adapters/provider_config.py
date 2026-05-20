@@ -13,7 +13,6 @@ class ProviderConfig:
     base_backoff: float = float(os.getenv("PROVIDER_BACKOFF", "0.2"))  # seconds
 
 
-
 class RateLimiter:
     def __init__(self, max_rps: float):
         self.interval = 1.0 / max_rps
@@ -34,8 +33,9 @@ class RateLimiter:
 
             self.last_times.append(time.time())
 
+
 def sleep_backoff(attempt: int, base: float):
-    delay = base * (2 ** attempt)
+    delay = base * (2**attempt)
 
     jitter = delay * 0.3 * random.random()
 

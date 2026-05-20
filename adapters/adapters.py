@@ -27,8 +27,7 @@ class OpenLiga:
 
     def __post_init__(self):
         self.base_url = self.base_url or os.getenv(
-            "BASE_URL",
-            "https://api.openligadb.de"
+            "BASE_URL", "https://api.openligadb.de"
         )
 
         self.config = ProviderConfig()
