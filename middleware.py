@@ -8,10 +8,7 @@ from logger import logger
 
 async def logging_middleware(request: Request, call_next):
 
-    request_id = request.headers.get(
-        "X-Request-ID",
-        str(uuid.uuid4())
-    )
+    request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
 
     request.state.request_id = request_id
 

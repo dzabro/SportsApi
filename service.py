@@ -18,43 +18,32 @@ class ProxyService:
         self.audit.info(operationType=op)
 
         if op == OperationTypes.list_leagues:
-
             self.audit.info(validation="pass")
 
             data = self.provider.get_leagues()
 
-            self.audit.info(
-                provider="OpenLiga",
-                outcome="success"
-            )
+            self.audit.info(provider="OpenLiga", outcome="success")
 
             return data
 
         if op == OperationTypes.get_league_matches:
-
             shortcut = payload.payload.get("leagueShortcut")
             season = payload.payload.get("leagueSeason")
 
             if not shortcut or not season:
-
                 self.audit.warning(
-                    validation="fail",
-                    reason="missing leagueShortcut or leagueSeason"
+                    validation="fail", reason="missing leagueShortcut or leagueSeason"
                 )
 
                 raise HTTPException(
-                    status_code=400,
-                    detail="Missing leagueShortcut or leagueSeason"
+                    status_code=400, detail="Missing leagueShortcut or leagueSeason"
                 )
 
             self.audit.info(validation="pass")
 
             data = self.provider.get_matches(shortcut, season)
 
-            self.audit.info(
-                provider="OpenLiga",
-                outcome="success"
-            )
+            self.audit.info(provider="OpenLiga", outcome="success")
 
             return data
 

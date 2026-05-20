@@ -6,6 +6,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("sports_proxy")
 
+
 class AuditLogger:
     def __init__(self, request_id: str):
         self.request_id = request_id
