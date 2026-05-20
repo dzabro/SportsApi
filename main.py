@@ -3,7 +3,7 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException
 from fastapi.params import Depends
 
-from adapters.adapters import OpenLigaAdapter, SportsProvider
+from adapters.adapters import OpenLiga, SportsProvider, get_provider
 from models.request.generic import GenericRequest
 from models.request.operation_types import OperationTypes
 from models.response.get_league_matches import (
@@ -17,7 +17,7 @@ app = FastAPI()
 @app.post("/proxy/execute")
 def create(
     request: GenericRequest,
-    provider: SportsProvider = Depends(lambda: OpenLigaAdapter()),
+    provider: SportsProvider = Depends(get_provider),
 ) -> list[ListLeaguesResponse] | list[GetLeagueMatchesResponse]:
     if request.operation_type == OperationTypes.list_leagues:
         raw_data = provider.get_leagues()

@@ -20,7 +20,7 @@ class SportsProvider(Protocol):
 
 
 @dataclass
-class OpenLigaAdapter:
+class OpenLiga:
     base_url: str | None = None
 
     def __post_init__(self):
@@ -36,3 +36,12 @@ class OpenLigaAdapter:
         url = f"{self.base_url}/getmatchdata/{shortcut}/{season}"
         response = httpx.get(url, follow_redirects=True)
         return response.json()
+
+
+def get_provider() -> SportsProvider:
+    provider_name = os.getenv("SPORTS_PROVIDER")
+
+    if provider_name == "OpenLiga":
+        return OpenLiga()
+
+    raise ValueError(f"Unknown sports provider configured: {provider_name}")
