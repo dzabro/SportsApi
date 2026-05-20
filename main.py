@@ -1,14 +1,12 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
-from typing import Any, Protocol
 
-import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.params import Depends
 
+from adapters.adapters import SportsProvider, OpenLigaAdapter
 from models.request.generic import GenericRequest
 from models.request.operation_types import OperationTypes
 from models.response.get_league_matches import (
@@ -20,33 +18,6 @@ app = FastAPI()
 
 load_dotenv()
 base_url = os.getenv("BASE_URL")
-
-
-class SportsProvider(Protocol):
-    def get_leagues(self) -> list[dict[str, Any]]:
-        pass
-
-    def get_matches(self, shortcut: str, season: str) -> list[dict[str, Any]]:
-        pass
-
-
-@dataclass
-class OpenLigaAdapter:
-    base_url: str | None = None
-
-    def __post_init__(self):
-        if not self.base_url:
-            self.base_url = os.getenv("BASE_URL", "https://api.openligadb.de")
-
-    def get_leagues(self) -> list[dict[str, Any]]:
-        url = f"{self.base_url}/getavailableleagues"
-        response = httpx.get(url, follow_redirects=True)
-        return response.json()
-
-    def get_matches(self, shortcut: str, season: str) -> list[dict[str, Any]]:
-        url = f"{self.base_url}/getmatchdata/{shortcut}/{season}"
-        response = httpx.get(url, follow_redirects=True)
-        return response.json()
 
 
 @app.post("/proxy/execute")
