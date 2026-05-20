@@ -11,7 +11,11 @@ from models.response.get_league_matches import (
 )
 from models.response.list_leagues import ListLeaguesResponse
 
+from middleware import AuditMiddleware
+
 app = FastAPI()
+
+app.add_middleware(AuditMiddleware)
 
 
 @app.post("/proxy/execute")
