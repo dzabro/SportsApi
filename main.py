@@ -36,4 +36,4 @@ def create(
         raw_data = provider.get_matches(shortcut, season)
         return [GetLeagueMatchesResponse.model_validate(match) for match in raw_data]
 
-    raise HTTPException(status_code=500)
+    raise HTTPException(status_code=400, detail="Unknown operation type")
