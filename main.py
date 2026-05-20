@@ -16,16 +16,16 @@ app = FastAPI()
 
 @app.post("/proxy/execute")
 def create(
-    item: GenericRequest,
+    request: GenericRequest,
     provider: SportsProvider = Depends(lambda: OpenLigaAdapter()),
 ) -> list[ListLeaguesResponse] | list[GetLeagueMatchesResponse]:
-    if item.operation_type == OperationTypes.list_leagues:
+    if request.operation_type == OperationTypes.list_leagues:
         raw_data = provider.get_leagues()
         return [ListLeaguesResponse.model_validate(league) for league in raw_data]
 
-    elif item.operation_type == OperationTypes.get_league_matches:
-        shortcut = item.payload.get("leagueShortcut")
-        season = item.payload.get("leagueSeason")
+    elif request.operation_type == OperationTypes.get_league_matches:
+        shortcut = request.payload.get("leagueShortcut")
+        season = request.payload.get("leagueSeason")
 
         if not shortcut or not season:
             raise HTTPException(
