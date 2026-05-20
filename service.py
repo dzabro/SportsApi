@@ -1,5 +1,3 @@
-# services/proxy_service.py
-
 from fastapi import HTTPException
 from logger import AuditLogger
 from models.request.operation_types import OperationTypes
