@@ -1,0 +1,62 @@
+# services/proxy_service.py
+
+from fastapi import HTTPException
+from logger import AuditLogger
+from models.request.operation_types import OperationTypes
+from adapters.adapters import SportsProvider
+
+
+class ProxyService:
+    def __init__(self, provider: SportsProvider, audit: AuditLogger):
+        self.provider = provider
+        self.audit = audit
+
+    def execute(self, payload):
+
+        op = payload.operation_type
+
+        self.audit.info(operationType=op)
+
+        if op == OperationTypes.list_leagues:
+
+            self.audit.info(validation="pass")
+
+            data = self.provider.get_leagues()
+
+            self.audit.info(
+                provider="OpenLiga",
+                outcome="success"
+            )
+
+            return data
+
+        if op == OperationTypes.get_league_matches:
+
+            shortcut = payload.payload.get("leagueShortcut")
+            season = payload.payload.get("leagueSeason")
+
+            if not shortcut or not season:
+
+                self.audit.warning(
+                    validation="fail",
+                    reason="missing leagueShortcut or leagueSeason"
+                )
+
+                raise HTTPException(
+                    status_code=400,
+                    detail="Missing leagueShortcut or leagueSeason"
+                )
+
+            self.audit.info(validation="pass")
+
+            data = self.provider.get_matches(shortcut, season)
+
+            self.audit.info(
+                provider="OpenLiga",
+                outcome="success"
+            )
+
+            return data
+
+        self.audit.warning(validation="fail", reason="unknown operation")
+        raise HTTPException(status_code=400, detail="Unknown operation type")
