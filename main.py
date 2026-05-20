@@ -1,12 +1,9 @@
 from __future__ import annotations
 
-import os
-
-from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.params import Depends
 
-from adapters.adapters import SportsProvider, OpenLigaAdapter
+from adapters.adapters import OpenLigaAdapter, SportsProvider
 from models.request.generic import GenericRequest
 from models.request.operation_types import OperationTypes
 from models.response.get_league_matches import (
@@ -15,9 +12,6 @@ from models.response.get_league_matches import (
 from models.response.list_leagues import ListLeaguesResponse
 
 app = FastAPI()
-
-load_dotenv()
-base_url = os.getenv("BASE_URL")
 
 
 @app.post("/proxy/execute")

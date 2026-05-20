@@ -6,6 +6,9 @@ from dataclasses import dataclass
 from typing import Protocol, Any
 
 import httpx
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 class SportsProvider(Protocol):
