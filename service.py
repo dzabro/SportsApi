@@ -45,7 +45,11 @@ class ProxyService:
 
             data = self.provider.get_matches(shortcut, season)
 
-            self.audit.info(provider=self.provider.__class__.__name__, outcome="success", upstreamStatus=200)
+            self.audit.info(
+                provider=self.provider.__class__.__name__,
+                outcome="success",
+                upstreamStatus=200,
+            )
 
             return [GetLeagueMatchesResponse.model_validate(match) for match in data]
 
@@ -59,7 +63,11 @@ class ProxyService:
 
             data = self.provider.get_match(match_id)
 
-            self.audit.info(provider=self.provider.__class__.__name__, outcome="success", upstreamStatus=200)
+            self.audit.info(
+                provider=self.provider.__class__.__name__,
+                outcome="success",
+                upstreamStatus=200,
+            )
 
             return GetLeagueMatchesResponse.model_validate(data)
 
