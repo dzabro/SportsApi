@@ -66,6 +66,7 @@ class OpenLiga:
     def get_match(self, match_id: str) -> dict[str, Any]:
         return self._request(f"/getmatchdata/{match_id}")
 
+
 def get_provider() -> SportsProvider:
     provider_name = os.getenv("SPORTS_PROVIDER")
 
