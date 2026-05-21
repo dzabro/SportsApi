@@ -11,8 +11,7 @@ install:
 	$(VENV_BIN)/pip install -r requirements.txt
 
 run:
-	$(VENV_BIN)/uvicorn main:app --reload
-
+	$(VENV_BIN)/python -m uvicorn main:app --reload
 lint:
 	$(VENV_BIN)/ruff check .
 
