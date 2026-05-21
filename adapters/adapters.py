@@ -68,7 +68,7 @@ class OpenLiga:
 
 
 def get_provider() -> SportsProvider:
-    provider_name = os.getenv("SPORTS_PROVIDER")
+    provider_name = os.getenv("SPORTS_PROVIDER", "OpenLiga")
 
     if provider_name == "OpenLiga":
         return OpenLiga()
