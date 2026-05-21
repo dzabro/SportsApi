@@ -1,21 +1,14 @@
 import uuid
-from typing import Any
 
 from fastapi import Depends, FastAPI
-from pydantic import BaseModel
 
 from models.request.generic import GenericRequest
 from adapters.adapters import SportsProvider, get_provider
+from models.response.generic import GenericResponse
 from service import ProxyService
 from logger import AuditLogger
 
 app = FastAPI()
-
-
-class GenericResponse(BaseModel):
-    status: str = "success"
-    code: int
-    data: Any
 
 
 @app.post("/proxy/execute", response_model=GenericResponse)
@@ -29,4 +22,4 @@ def create(
 
     result = service.execute(payload=payload)
 
-    return GenericResponse(status="success", code=200, data=result)
+    return GenericResponse(data=result)
