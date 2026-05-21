@@ -2,8 +2,8 @@ from dataclasses import dataclass
 import os
 import time
 from collections import deque
-import threading
 import random
+from threading import Lock
 
 
 @dataclass
@@ -16,7 +16,7 @@ class ProviderConfig:
 class RateLimiter:
     def __init__(self, max_rps: float):
         self.interval = 1.0 / max_rps
-        self.lock = threading.Lock()
+        self.lock = Lock()
         self.last_times = deque()
 
     def acquire(self):
