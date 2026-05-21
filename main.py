@@ -14,10 +14,10 @@ def create(
     payload: GenericRequest,
     provider: SportsProvider = Depends(get_provider),
 ):
-    audit = AuditLogger(str(uuid.uuid4()))
+    audit = AuditLogger(request_id=str(uuid.uuid4()))
 
-    service = ProxyService(provider, audit)
+    service = ProxyService(provider=provider, audit=audit)
 
-    result = service.execute(payload)
+    result = service.execute(payload=payload)
 
     return result
