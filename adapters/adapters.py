@@ -20,16 +20,15 @@ class SportsProvider(Protocol):
     def get_matches(self, shortcut: str, season: str) -> list[dict[str, Any]]:
         pass
 
+    def get_match(self, match_id: str) -> dict[str, Any]:
+        pass
+
 
 @dataclass
 class OpenLiga:
-    base_url: str | None = None
+    base_url: str | None = "https://api.openligadb.de"
 
     def __post_init__(self):
-        self.base_url = self.base_url or os.getenv(
-            "BASE_URL", "https://api.openligadb.de"
-        )
-
         self.config = ProviderConfig()
         self.rate_limiter = RateLimiter(self.config.max_requests_per_second)
 
@@ -64,6 +63,8 @@ class OpenLiga:
     def get_matches(self, shortcut: str, season: str) -> list[dict[str, Any]]:
         return self._request(f"/getmatchdata/{shortcut}/{season}")
 
+    def get_match(self, match_id: str) -> dict[str, Any]:
+        return self._request(f"/getmatchdata/{match_id}")
 
 def get_provider() -> SportsProvider:
     provider_name = os.getenv("SPORTS_PROVIDER")

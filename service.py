@@ -45,5 +45,23 @@ class ProxyService:
 
             return data
 
+        if op == OperationTypes.get_match:
+            match_id = payload.payload.get("matchId")
+            if not match_id:
+                self.audit.warning(
+                    validation="fail", reason="missing matchId"
+                )
+                raise HTTPException(
+                    status_code=400, detail="Missing matchId"
+                )
+
+            self.audit.info(validation="pass")
+
+            data = self.provider.get_match(match_id)
+
+            self.audit.info(provider="OpenLiga", outcome="success")
+
+            return data
+
         self.audit.warning(validation="fail", reason="unknown operation")
         raise HTTPException(status_code=400, detail="Unknown operation type")
